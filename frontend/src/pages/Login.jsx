@@ -19,7 +19,18 @@ export default function Login() {
       toast.success("Welcome back!");
       navigate(`/${role}`);
     } catch (err) {
-      toast.error(err.response?.data?.detail || "Invalid email or password");
+      const detail = err.response?.data?.detail;
+      if (typeof detail === "string") {
+        toast.error(detail); // e.g. "Incorrect email or password"
+      } else if (err.response) {
+        toast.error(
+          `Server error (${err.response.status}) - check the backend window`,
+        );
+      } else {
+        toast.error(
+          "Cannot reach the server - is the backend running on port 8000?",
+        );
+      }
     } finally {
       setLoading(false);
     }
