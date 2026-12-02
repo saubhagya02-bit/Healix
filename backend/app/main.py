@@ -52,8 +52,10 @@ app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 
 @app.on_event("startup")
 def on_startup():
-
-    Base.metadata.create_all(bind=engine)
+    # Development convenience only. In production the schema is managed by
+    # Alembic migrations (`alembic upgrade head`).
+    if settings.DEBUG:
+        Base.metadata.create_all(bind=engine)
 
 
 @app.get("/")
