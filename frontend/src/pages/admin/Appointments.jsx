@@ -100,7 +100,7 @@ export default function AdminAppointments() {
                   {a.patient?.user?.name || "—"}
                 </td>
                 <td className="table-cell">
-                  <div>Dr. {a.doctor?.user?.name}</div>
+                  <div> {a.doctor?.user?.name}</div>
                   <div className="text-xs text-gray-400">
                     {a.doctor?.specialization || ""}
                   </div>
