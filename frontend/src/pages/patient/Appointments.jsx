@@ -72,7 +72,7 @@ export default function PatientAppointments() {
             {appointments.map((a) => (
               <tr key={a.id} className="hover:bg-gray-50">
                 <td className="table-cell font-medium">
-                  Dr. {a.doctor?.user?.name}
+                  {a.doctor?.user?.name}
                 </td>
                 <td className="table-cell text-gray-500 text-xs">
                   {a.doctor?.specialization || "—"}
