@@ -11,6 +11,18 @@ import {
 import toast from "react-hot-toast";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 
+const EMPTY_FORM = {
+  name: "",
+  email: "",
+  password: "",
+  specialization: "",
+  license_no: "",
+  department_id: "",
+  qualification: "",
+  experience_years: 0,
+  consultation_fee: 500,
+};
+
 export default function AdminDoctors() {
   const [doctors, setDoctors] = useState([]);
   const [departments, setDepartments] = useState([]);
@@ -18,17 +30,7 @@ export default function AdminDoctors() {
   const [showModal, setShowModal] = useState(false);
   const [confirmTarget, setConfirmTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-    specialization: "",
-    license_no: "",
-    department_id: "",
-    qualification: "",
-    experience_years: 0,
-    consultation_fee: 500,
-  });
+  const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
 
   const load = () => {
@@ -68,6 +70,7 @@ export default function AdminDoctors() {
         consultation_fee: parseFloat(form.consultation_fee) || 0,
       });
       toast.success("Doctor created successfully");
+      setForm(EMPTY_FORM);
       setShowModal(false);
       load();
     } catch (err) {
@@ -107,7 +110,10 @@ export default function AdminDoctors() {
         subtitle="Manage medical staff"
         action={
           <button
-            onClick={() => setShowModal(true)}
+            onClick={() => {
+              setForm(EMPTY_FORM);
+              setShowModal(true);
+            }}
             className="btn-primary flex items-center gap-2"
           >
             <Plus className="w-4 h-4" /> Add Doctor
