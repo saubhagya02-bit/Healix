@@ -85,7 +85,7 @@ export default function PatientPrescriptions() {
                         For: {rx.diagnosis}
                       </p>
                       <p className="text-gray-400 text-xs">
-                        Dr. {rx.doctorName} ·{" "}
+                        {rx.doctorName} ·{" "}
                         {rx.visitDate
                           ? format(new Date(rx.visitDate), "dd MMM yyyy")
                           : "—"}
